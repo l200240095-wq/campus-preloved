@@ -66,11 +66,12 @@ Campus Preloved adalah platform marketplace internal kampus yang mempertemukan m
    php artisan serve
    ```
 
+
 ## Tim Pengembang
 
 Project ini dikembangkan sebagai tugas kelompok mata kuliah Pemrograman Web Berbasis Framework.
 
-Anggota:
-Alama Brizky
-Zahrah Nur 
-Fidella Aliza Azahra
+### Anggota Kelompok
+- Alama Brizky
+- Zahrah Nur
+- Fidella Aliza Azahra
