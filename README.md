@@ -72,6 +72,6 @@ Campus Preloved adalah platform marketplace internal kampus yang mempertemukan m
 Project ini dikembangkan sebagai tugas kelompok mata kuliah Pemrograman Web Berbasis Framework.
 
 ### Anggota Kelompok
-- Alama Brizky
-- Zahrah Nur
+- Alama Brizky 
+- Zahrah Nur Rahmah 
 - Fidella Aliza Azahra
