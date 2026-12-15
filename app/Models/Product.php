@@ -14,6 +14,8 @@ class Product extends Model
         'harga',
         'deskripsi',
         'foto',
+        'lokasi',
+        'kondisi',
         'status',
     ];
 
