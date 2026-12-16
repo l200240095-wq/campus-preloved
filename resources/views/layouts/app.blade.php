@@ -8,6 +8,7 @@
     <title>@yield('title', 'Campus Preloved')</title>
 
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    @stack('styles')
 </head>
 <body>
 
