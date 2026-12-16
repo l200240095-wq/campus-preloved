@@ -4,20 +4,30 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use App\Models\User;
-use Illuminate\Support\Facades\Hash;
 
 class AdminSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
+        $password = env('ADMIN_PASSWORD');
+
+        if (!is_string($password) || trim($password) === '') {
+            throw new \RuntimeException(
+                'ADMIN_PASSWORD belum diatur di file .env.'
+            );
+        }
+
+        $admin = User::updateOrCreate(
             ['email' => 'admin@campuspreloved.com'],
             [
                 'name' => 'Administrator',
-                'password' => Hash::make(env('ADMIN_PASSWORD')),
-                'role' => 'admin',
+                'password' => $password,
                 'no_whatsapp' => null,
             ]
         );
+
+        $admin->forceFill([
+            'role' => 'admin',
+        ])->save();
     }
 }
