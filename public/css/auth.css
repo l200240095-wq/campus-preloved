@@ -1,0 +1,138 @@
+/* AUTHENTICATION - CAMPUS PRELOVED */
+
+.auth-page {
+    min-height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 20px;
+    background: #F8F5F1;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 950px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #FFFFFF;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(33, 70, 98, 0.10);
+}
+
+.auth-intro {
+    background: #214662;
+    color: #FFFFFF;
+    padding: 55px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-intro h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.auth-intro p {
+    line-height: 1.7;
+    color: #E1DFE1;
+}
+
+.auth-form {
+    padding: 45px 40px;
+}
+
+.auth-form h1 {
+    color: #214662;
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.auth-subtitle {
+    color: #7896AB;
+    margin-bottom: 25px;
+}
+
+.auth-group {
+    margin-bottom: 17px;
+}
+
+.auth-group label {
+    display: block;
+    color: #214662;
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.auth-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E1DFE1;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+.auth-group input:focus {
+    border-color: #7896AB;
+}
+
+.auth-button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #214662;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.auth-button:hover {
+    background: #7896AB;
+}
+
+.auth-footer {
+    margin-top: 20px;
+    text-align: center;
+    color: #214662;
+    font-size: 14px;
+}
+
+.auth-footer a {
+    color: #7896AB;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.auth-error {
+    color: #B42318;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.auth-alert {
+    background: #FCE8E6;
+    color: #B42318;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+@media (max-width: 700px) {
+    .auth-container {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-intro {
+        padding: 30px;
+    }
+
+    .auth-form {
+        padding: 30px 25px;
+    }
+}

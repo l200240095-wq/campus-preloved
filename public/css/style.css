@@ -1,0 +1,188 @@
+
+/* =========================
+   CAMPUS PRELOVED - COLOR
+========================= */
+
+:root {
+    --ivory: #F8F5F1;
+    --gray: #E1DFE1;
+    --dusty-blue: #B4C4D0;
+    --steel-blue: #7896AB;
+    --midnight: #214662;
+    --white: #FFFFFF;
+    --text: #263746;
+}
+
+/* =========================
+   GLOBAL STYLE
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--ivory);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--gray);
+    padding: 16px 0;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--midnight);
+}
+
+.logo-icon {
+    background-color: var(--midnight);
+    color: var(--white);
+    padding: 7px 9px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    color: var(--text);
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--steel-blue);
+}
+
+.nav-account {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-name {
+    font-size: 14px;
+}
+
+.btn-login {
+    background-color: var(--midnight);
+    color: var(--white);
+    padding: 9px 20px;
+    border-radius: 7px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.btn-login:hover {
+    background-color: var(--steel-blue);
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+.btn-primary {
+    display: inline-block;
+    background-color: var(--midnight);
+    color: var(--white);
+    padding: 10px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-primary:hover {
+    background-color: var(--steel-blue);
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    background-color: var(--white);
+    border: 1px solid var(--gray);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    min-height: 75vh;
+    padding: 30px 0;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+    background-color: var(--midnight);
+    color: var(--white);
+    text-align: center;
+    padding: 22px 0;
+    margin-top: 40px;
+    font-size: 14px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+    .navbar-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+}
