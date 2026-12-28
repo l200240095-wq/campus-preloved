@@ -1,0 +1,125 @@
+
+/* =========================
+   CAMPUS PRELOVED LANDING PAGE
+========================= */
+
+/* HERO SECTION */
+.hero {
+    background-color: var(--ivory);
+    padding: 75px 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-label {
+    display: inline-block;
+    background-color: var(--dusty-blue);
+    color: var(--midnight);
+    padding: 7px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    color: var(--midnight);
+    font-size: 44px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 span {
+    color: var(--steel-blue);
+}
+
+.hero-content p {
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 30px;
+}
+
+.hero-button {
+    display: inline-block;
+    background-color: var(--midnight);
+    color: var(--white);
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background-color: var(--steel-blue);
+    transform: translateY(-2px);
+}
+
+/* HERO IMAGE */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-image-placeholder {
+    width: 100%;
+    max-width: 480px;
+    min-height: 320px;
+    background-color: var(--dusty-blue);
+    border-radius: 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+    color: var(--midnight);
+}
+
+.hero-image-placeholder span {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.hero-image-placeholder p {
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .hero {
+        padding: 45px 0;
+    }
+
+    .hero-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image-placeholder {
+        min-height: 230px;
+    }
+}
