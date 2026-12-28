@@ -1,9 +1,9 @@
-
 <?php
 
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Route;
 
 // Halaman utama pengunjung
 Route::get('/', function () {
@@ -15,7 +15,7 @@ Route::get('/test-layout', function () {
     return view('test.layout');
 });
 
-// Halaman yang hanya bisa diakses sebelum login
+// Halaman sebelum login
 Route::middleware('guest')->group(function () {
 
     // Registrasi mahasiswa
@@ -45,6 +45,7 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->prefix('mahasiswa')
     ->name('mahasiswa.')
     ->group(function () {
+
         Route::get('/dashboard', [DashboardController::class, 'mahasiswa'])
             ->name('dashboard');
     });
@@ -54,8 +55,28 @@ Route::middleware(['auth', 'role:admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+
         Route::get('/dashboard', [DashboardController::class, 'admin'])
             ->name('dashboard');
+
+        // CRUD Pengguna
+        Route::get('/users', [UserController::class, 'index'])
+            ->name('users.index');
+
+        Route::get('/users/create', [UserController::class, 'create'])
+            ->name('users.create');
+
+        Route::post('/users', [UserController::class, 'store'])
+            ->name('users.store');
+
+        Route::get('/users/{user}/edit', [UserController::class, 'edit'])
+            ->name('users.edit');
+
+        Route::put('/users/{user}', [UserController::class, 'update'])
+            ->name('users.update');
+
+        Route::delete('/users/{user}', [UserController::class, 'destroy'])
+            ->name('users.destroy');
     });
 
 // Logout
