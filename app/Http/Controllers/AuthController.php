@@ -5,33 +5,25 @@ namespace App\Http\Controllers;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
-    // Menampilkan halaman registrasi mahasiswa
     public function showRegister()
     {
         return view('auth.register');
     }
 
-    // Memproses registrasi mahasiswa
     public function register(Request $request)
     {
-        $validated = $request->validate([
+        $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email',
-            'no_whatsapp' => 'nullable|string|max:20',
+            'email' => 'required|email|max:255|unique:users,email',
+            'no_whatsapp' => ['required', 'regex:/^\+?[0-9]{8,15}$/'],
             'password' => 'required|string|min:8|confirmed',
         ]);
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'no_whatsapp' => $validated['no_whatsapp'] ?? null,
-            'password' => Hash::make($validated['password']),
-            'role' => 'mahasiswa',
-        ]);
+        // Password otomatis di-hash oleh model User
+        $user = User::create([...$data, 'role' => 'mahasiswa']);
 
         Auth::login($user);
         $request->session()->regenerate();
@@ -39,70 +31,50 @@ class AuthController extends Controller
         return redirect()->route('mahasiswa.dashboard');
     }
 
-    // Menampilkan halaman login mahasiswa
     public function showLogin()
     {
         return view('auth.login');
     }
 
-    // Memproses login mahasiswa
     public function login(Request $request)
     {
-        $credentials = $request->validate([
-            'email' => 'required|email',
-            'password' => 'required|string',
-        ]);
-
-        if (Auth::attempt([
-            ...$credentials,
-            'role' => 'mahasiswa',
-        ])) {
-            $request->session()->regenerate();
-
-            return redirect()->route('mahasiswa.dashboard');
-        }
-
-        return back()->withErrors([
-            'email' => 'Email atau password tidak sesuai.',
-        ])->onlyInput('email');
+        return $this->masuk($request, 'mahasiswa', 'mahasiswa.dashboard');
     }
 
-    // Menampilkan halaman login admin
     public function showAdminLogin()
     {
         return view('auth.admin-login');
     }
 
-    // Memproses login admin
     public function adminLogin(Request $request)
+    {
+        return $this->masuk($request, 'admin', 'admin.dashboard');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login');
+    }
+
+    private function masuk(Request $request, string $role, string $tujuan)
     {
         $credentials = $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
 
-        if (Auth::attempt([
-            ...$credentials,
-            'role' => 'admin',
-        ])) {
+        if (Auth::attempt([...$credentials, 'role' => $role])) {
             $request->session()->regenerate();
 
-            return redirect()->route('admin.dashboard');
+            return redirect()->route($tujuan);
         }
 
-        return back()->withErrors([
-            'email' => 'Email atau password admin tidak sesuai.',
-        ])->onlyInput('email');
-    }
-
-    // Memproses logout
-    public function logout(Request $request)
-    {
-    Auth::logout();
-
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
-
-    return redirect()->route('login');
+        return back()
+            ->withErrors(['email' => 'Email atau password tidak sesuai.'])
+            ->onlyInput('email');
     }
 }

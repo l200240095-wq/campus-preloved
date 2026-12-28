@@ -2,62 +2,58 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Product;
 use App\Models\Category;
+use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 
 class ProductController extends Controller
 {
-    // Menampilkan semua produk
-    public function index()
+    public function index(Request $request)
     {
+        $filter = $request->validate([
+            'q' => 'nullable|string|max:100',
+            'kategori' => 'nullable|integer',
+        ]);
+
+        $categories = Category::orderBy('nama_kategori')->get();
+
         $products = Product::with(['user', 'category'])
             ->where('status', 'tersedia')
+            ->cari($filter)
             ->latest()
-            ->paginate(12);
+            ->paginate(12)
+            ->withQueryString();
 
-        return view('mahasiswa.produk.index', compact('products'));
+        return view('mahasiswa.produk.index', compact('products', 'categories'));
     }
 
-    // Menampilkan form tambah produk
     public function create()
     {
-        $categories = Category::all();
+        $categories = Category::orderBy('nama_kategori')->get();
 
         return view('mahasiswa.produk.create', compact('categories'));
     }
 
-    // Menyimpan produk baru
     public function store(Request $request)
     {
-        $validated = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'nama_produk' => 'required|string|max:255',
-            'harga' => 'required|numeric|min:0',
-            'deskripsi' => 'nullable|string',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'lokasi' => 'nullable|string|max:150',
-            'kondisi' => 'nullable|string|max:50',
-        ]);
+        $data = $this->validasi($request);
 
         if ($request->hasFile('foto')) {
-            $validated['foto'] = $request->file('foto')
-                ->store('produk', 'public');
+            $data['foto'] = $request->file('foto')->store('produk', 'public');
         }
 
-        $validated['user_id'] = Auth::id();
-        $validated['status'] = 'tersedia';
+        $data['user_id'] = Auth::id();
+        $data['status'] = 'tersedia';
 
-        Product::create($validated);
+        Product::create($data);
 
-        return redirect()
-            ->route('mahasiswa.produk-saya')
+        return redirect()->route('mahasiswa.produk-saya')
             ->with('success', 'Produk berhasil ditambahkan.');
     }
 
-    // Menampilkan produk milik mahasiswa
     public function myProducts()
     {
         $products = Product::with('category')
@@ -68,49 +64,6 @@ class ProductController extends Controller
         return view('mahasiswa.produk.my-products', compact('products'));
     }
 
-    // Menampilkan form edit produk
-    public function edit(Product $product)
-    {
-        abort_unless($product->user_id === Auth::id(), 403);
-
-        $categories = Category::all();
-
-        return view('mahasiswa.produk.edit', compact('product', 'categories'));
-    }
-
-    // Memperbarui produk
-    public function update(Request $request, Product $product)
-    {
-        abort_unless($product->user_id === Auth::id(), 403);
-
-        $validated = $request->validate([
-            'category_id' => 'required|exists:categories,id',
-            'nama_produk' => 'required|string|max:255',
-            'harga' => 'required|numeric|min:0',
-            'deskripsi' => 'nullable|string',
-            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'lokasi' => 'nullable|string|max:150',
-            'kondisi' => 'nullable|string|max:50',
-        ]);
-
-        if ($request->hasFile('foto')) {
-            if ($product->foto) {
-                Storage::disk('public')->delete($product->foto);
-            }
-
-            $validated['foto'] = $request->file('foto')
-                ->store('produk', 'public');
-        }
-
-        $product->update($validated);
-
-        return redirect()
-            ->route('mahasiswa.produk-saya')
-            ->with('success', 'Produk berhasil diperbarui.');
-    }
-
-    
-    // Menampilkan detail produk
     public function show(Product $product)
     {
         $product->load(['user', 'category']);
@@ -118,20 +71,68 @@ class ProductController extends Controller
         return view('mahasiswa.produk.show', compact('product'));
     }
 
-    
-    // Menghapus produk
-    public function destroy(Product $product)
+    public function edit(Product $product)
     {
-        abort_unless($product->user_id === Auth::id(), 403);
+        $this->pastikanPemilik($product);
 
-        if ($product->foto) {
-            Storage::disk('public')->delete($product->foto);
+        $categories = Category::orderBy('nama_kategori')->get();
+
+        return view('mahasiswa.produk.edit', compact('product', 'categories'));
+    }
+
+    public function update(Request $request, Product $product)
+    {
+        $this->pastikanPemilik($product);
+
+        $data = $this->validasi($request);
+        $fotoLama = $product->foto;
+
+        if ($request->hasFile('foto')) {
+            $data['foto'] = $request->file('foto')->store('produk', 'public');
         }
 
+        $product->update($data);
+
+        // Foto lama dihapus setelah data baru tersimpan
+        if (isset($data['foto']) && $fotoLama) {
+            Storage::disk('public')->delete($fotoLama);
+        }
+
+        return redirect()->route('mahasiswa.produk-saya')
+            ->with('success', 'Produk berhasil diperbarui.');
+    }
+
+    public function destroy(Product $product)
+    {
+        $this->pastikanPemilik($product);
+
+        $foto = $product->foto;
         $product->delete();
 
-        return redirect()
-            ->route('mahasiswa.produk-saya')
+        if ($foto) {
+            Storage::disk('public')->delete($foto);
+        }
+
+        return redirect()->route('mahasiswa.produk-saya')
             ->with('success', 'Produk berhasil dihapus.');
+    }
+
+    private function pastikanPemilik(Product $product): void
+    {
+        abort_unless($product->user_id === Auth::id(), 403);
+    }
+
+    private function validasi(Request $request): array
+    {
+        return $request->validate([
+            'category_id' => 'required|exists:categories,id',
+            'nama_produk' => 'required|string|max:255',
+            'harga' => 'required|numeric|min:0|max:9999999999',
+            'deskripsi' => 'required|string|max:5000',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'lokasi' => 'required|string|max:150',
+            'kondisi' => ['required', Rule::in(Product::KONDISI)],
+            'status' => 'sometimes|in:tersedia,terjual',
+        ]);
     }
 }

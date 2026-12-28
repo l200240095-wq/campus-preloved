@@ -4,20 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Product;
+use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        // Mengambil seluruh kategori
-        $categories = Category::withCount('products')->get();
+        $filter = $request->validate([
+            'q' => 'nullable|string|max:100',
+            'kategori' => 'nullable|integer',
+        ]);
 
-        // Mengambil maksimal 8 produk terbaru yang masih tersedia
+        $categories = Category::orderBy('nama_kategori')->get();
+
         $products = Product::with(['category', 'user'])
             ->where('status', 'tersedia')
+            ->cari($filter)
             ->latest()
-            ->take(8)
-            ->get();
+            ->paginate(12)
+            ->withQueryString();
 
         return view('home', compact('categories', 'products'));
     }

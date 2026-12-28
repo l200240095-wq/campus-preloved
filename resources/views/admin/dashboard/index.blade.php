@@ -1,38 +1,30 @@
 @extends('layouts.admin')
-
 @section('title', 'Dashboard Admin - Campus Preloved')
 
 @section('content')
-    <section class="dashboard-welcome">
-        <h1>Selamat Datang, {{ Auth::user()->name }}!</h1>
+    <h1>Dashboard Admin</h1>
 
-        <p>
-            Selamat datang di halaman administrator Campus Preloved.
-            Kelola pengguna, produk, dan kategori marketplace melalui
-            dashboard ini.
-        </p>
-    </section>
+    <div class="menu-grid">
+        @foreach ($ringkasan as $label => $jumlah)
+            <div class="menu-card">{{ $label }}<strong>{{ $jumlah }}</strong></div>
+        @endforeach
+    </div>
 
-    <section class="dashboard-menu">
-        <h2>Menu Pengelolaan</h2>
-
-        <div class="menu-grid">
-            <a href="{{ route('admin.users.index') }}" class="menu-card">
-                <h3>Kelola Pengguna</h3>
-                <p>Kelola akun mahasiswa dan administrator.</p>
-            </a>
-
-            <div class="menu-card">
-                <h3>Kelola Produk</h3>
-                <p>Menu pengelolaan produk marketplace.</p>
-                <small>Segera tersedia</small>
-            </div>
-
-            <div class="menu-card">
-                <h3>Kelola Kategori</h3>
-                <p>Menu pengelolaan kategori produk.</p>
-                <small>Segera tersedia</small>
-            </div>
-        </div>
-    </section>
+    <div class="table-container">
+        <h2>Produk Terbaru</h2>
+        <table class="admin-table">
+            <thead><tr><th>Produk</th><th>Penjual</th><th>Status</th></tr></thead>
+            <tbody>
+                @forelse ($terbaru as $product)
+                    <tr>
+                        <td>{{ $product->nama_produk }}</td>
+                        <td>{{ $product->user->name ?? '-' }}</td>
+                        <td>{{ ucfirst($product->status) }}</td>
+                    </tr>
+                @empty
+                    <tr><td colspan="3" class="empty-message">Belum ada produk.</td></tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 @endsection

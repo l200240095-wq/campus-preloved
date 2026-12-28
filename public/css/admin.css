@@ -1,284 +1,51 @@
-/* =========================
-   DASHBOARD ADMIN
-========================= */
+:root { --gelap: #423E3A; --krem: #F5F3EF; --taupe: #B29E84; --garis: #D9D3CA; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Segoe UI", Arial, sans-serif; background: var(--gelap); color: var(--gelap); display: grid; grid-template-columns: 250px 1fr; min-height: 100vh; }
+.sidebar { background: var(--krem); padding: 26px 18px; display: flex; flex-direction: column; gap: 8px; }
+.sidebar img { width: 100%; margin-bottom: 25px; }
+.sidebar a { color: var(--gelap); text-decoration: none; font-weight: 600; padding: 11px 14px; border-radius: 10px; transition: .2s; }
+.sidebar a:hover { background: #E7E0D5; transform: translateX(5px); }
+.sidebar a.aktif { background: var(--taupe); }
+.sidebar form { margin-top: auto; }
+.admin-main { padding: 32px; min-width: 0; }
+.admin-main > h1, .page-heading h1 { color: #fff; margin-bottom: 20px; }
+.page-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 14px; }
+.alat { display: flex; flex-wrap: wrap; gap: 12px; }
 
-.dashboard-welcome {
-    background-color: var(--white);
-    padding: 35px;
-    border-radius: 12px;
-    border-left: 5px solid var(--steel-blue);
-    margin-bottom: 30px;
-}
+input, select { width: 100%; padding: 11px 14px; border: 1px solid var(--garis); border-radius: 10px; font: inherit; }
+.alat input { width: 240px; background: var(--krem); }
+button, .btn, .add-button, .save-button, .edit-button, .cancel-button { display: inline-block; padding: 9px 16px; border: 0; border-radius: 10px; background: var(--taupe); color: #fff; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: .2s; }
+button:hover, .btn:hover, .add-button:hover, .edit-button:hover { filter: brightness(.88); transform: translateY(-2px); }
+.sidebar button { background: none; color: var(--gelap); }
+.delete-button { background: #A83232; }
+.cancel-button { background: var(--gelap); }
 
-.dashboard-welcome h1 {
-    font-size: 26px;
-    margin-bottom: 12px;
-}
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 18px; margin-bottom: 30px; }
+.menu-card, .form-container, .table-container, .admin-main > .container { background: var(--krem); border-radius: 18px; padding: 22px; }
+.menu-card { text-align: center; font-weight: 600; transition: .25s; }
+.menu-card:hover { transform: translateY(-6px); box-shadow: 0 10px 24px #0005; }
+.menu-card strong { display: block; font-size: 34px; }
+.menu-card:hover strong { color: #D97706; }
+.form-container, .admin-main > .container { max-width: 650px; }
+.form-group { margin-bottom: 16px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 6px; }
+.error-message, .text-danger { display: block; color: #A83232; font-size: 13px; }
+.alert-success, .alert-error { padding: 12px; border-radius: 10px; margin-bottom: 16px; background: #E4F3E8; color: #25613A; }
+.alert-error { background: #FCE8E8; color: #A83232; }
 
-.dashboard-welcome p {
-    color: #64748b;
-    line-height: 1.7;
-}
+.table-container { overflow-x: auto; }
+.admin-table { width: 100%; min-width: 620px; border-collapse: collapse; }
+.admin-table th, .admin-table td { padding: 13px; text-align: left; border-bottom: 1px solid var(--garis); }
+.admin-table tbody tr:hover { background: #EAE4DA; }
+.admin-table tbody tr:hover td:first-child, .admin-table tbody tr:hover td:first-child a { color: #D97706; }
+.action-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty-message { text-align: center !important; padding: 30px !important; }
+.pager { display: flex; gap: 14px; align-items: center; margin-top: 18px; color: #fff; }
+.pager a { color: #fff; }
 
-.dashboard-menu h2 {
-    margin-bottom: 20px;
-    font-size: 21px;
-}
-
-.menu-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.menu-card {
-    display: block;
-    padding: 25px;
-    background-color: var(--white);
-    border: 1px solid var(--gray);
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--midnight);
-    transition: 0.2s ease;
-}
-
-.menu-card:hover {
-    border-color: var(--steel-blue);
-    transform: translateY(-3px);
-}
-
-.menu-card h3 {
-    margin-bottom: 12px;
-    font-size: 18px;
-}
-
-.menu-card p {
-    color: #64748b;
-    line-height: 1.6;
-    font-size: 14px;
-}
-
-.menu-card small {
-    display: inline-block;
-    margin-top: 15px;
-    color: var(--steel-blue);
-    font-weight: bold;
-}
-
-@media (max-width: 768px) {
-    .menu-grid {
-        grid-template-columns: 1fr;
-    }
-}
-/* =========================
-   TABEL PENGGUNA
-========================= */
-
-.page-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 25px;
-}
-
-.page-heading h1 {
-    margin-bottom: 8px;
-}
-
-.page-heading p {
-    color: #64748b;
-}
-
-.add-button,
-.save-button {
-    display: inline-block;
-    padding: 11px 18px;
-    background-color: var(--midnight);
-    color: var(--white);
-    text-decoration: none;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-.add-button:hover,
-.save-button:hover {
-    background-color: var(--steel-blue);
-}
-
-.alert-success,
-.alert-error {
-    padding: 13px 16px;
-    border-radius: 6px;
-    margin-bottom: 20px;
-}
-
-.alert-success {
-    background-color: #e1f3e8;
-    color: #24613b;
-}
-
-.alert-error {
-    background-color: #fce8e8;
-    color: #a12b2b;
-}
-
-.table-container {
-    width: 100%;
-    overflow-x: auto;
-    background-color: var(--white);
-    border-radius: 10px;
-    border: 1px solid var(--gray);
-}
-
-.admin-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 750px;
-}
-
-.admin-table th,
-.admin-table td {
-    padding: 15px;
-    text-align: left;
-    border-bottom: 1px solid var(--gray);
-}
-
-.admin-table th {
-    background-color: var(--midnight);
-    color: var(--white);
-}
-
-.admin-table tbody tr:hover {
-    background-color: var(--ivory);
-}
-
-.role-badge {
-    display: inline-block;
-    padding: 5px 10px;
-    border-radius: 20px;
-    background-color: var(--dusty-blue);
-    color: var(--midnight);
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.action-buttons {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.edit-button,
-.delete-button,
-.cancel-button {
-    display: inline-block;
-    padding: 8px 12px;
-    border: none;
-    border-radius: 5px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 13px;
-}
-
-.edit-button {
-    background-color: var(--dusty-blue);
-    color: var(--midnight);
-}
-
-.delete-button {
-    background-color: #b94a48;
-    color: var(--white);
-}
-
-.cancel-button {
-    background-color: var(--gray);
-    color: var(--midnight);
-}
-
-.empty-message {
-    text-align: center !important;
-    padding: 30px !important;
-}
-
-.pagination {
-    margin-top: 20px;
-}
-
-/* =========================
-   FORM PENGGUNA
-========================= */
-
-.form-container {
-    max-width: 700px;
-    margin: 0 auto;
-    padding: 30px;
-    background-color: var(--white);
-    border: 1px solid var(--gray);
-    border-radius: 12px;
-}
-
-.form-container h1 {
-    margin-bottom: 10px;
-}
-
-.form-container > p {
-    margin-bottom: 25px;
-    color: #64748b;
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 8px;
-    font-weight: bold;
-}
-
-.form-group input,
-.form-group select {
-    width: 100%;
-    padding: 11px 12px;
-    border: 1px solid var(--gray);
-    border-radius: 6px;
-    font-size: 14px;
-    background-color: var(--white);
-}
-
-.form-group input:focus,
-.form-group select:focus {
-    outline: none;
-    border-color: var(--steel-blue);
-}
-
-.error-message {
-    margin-top: 6px;
-    color: #b94a48;
-    font-size: 13px;
-}
-
-.form-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 25px;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-    .page-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .form-container {
-        padding: 20px;
-    }
-
-    .form-actions {
-        flex-wrap: wrap;
-    }
+@media (max-width: 750px) {
+    body { display: block; }
+    .sidebar { flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .sidebar img { width: 150px; margin: 0; }
+    .admin-main { padding: 18px; }
 }

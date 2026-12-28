@@ -1,47 +1,18 @@
-
 @extends('layouts.app')
 
 @section('title', 'Beranda - Campus Preloved')
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('css/landing.css') }}">
-@endpush
-
 @section('content')
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-        <div class="container hero-container">
-
-            <div class="hero-content">
-                <span class="hero-label">
-                    MARKETPLACE MAHASISWA
-                </span>
-
-                <h1>
-                    Temukan Barang Favoritmu di
-                    <span>Campus Preloved</span>
-                </h1>
-
-                <p>
-                    Toko barang preloved khusus mahasiswa.
-                    Temukan berbagai kebutuhan kuliah dengan
-                    harga terjangkau dan kualitas terbaik.
-                </p>
-
-                <a href="#kategori" class="hero-button">
-                    Jelajahi Produk
-                </a>
-            </div>
-
-            <div class="hero-image">
-                <div class="hero-image-placeholder">
-                    <span>Campus Preloved</span>
-                    <p>Belanja Hemat, Kuliah Bersahabat</p>
-                </div>
-            </div>
-
+    <section class="container hero">
+        <div>
+            <h1>Campus <span>Preloved</span></h1>
+            <h2>Toko Barang Preloved untuk Mahasiswa</h2>
+            <p>Beli dan jual barang bekas yang masih layak pakai dengan harga terjangkau.
+               Transaksi dilakukan langsung dengan penjual lewat WhatsApp.</p>
+            <a href="#katalog" class="btn">Jelajahi Produk →</a>
         </div>
+        <img src="{{ asset('images/masuk.png') }}" alt="Ilustrasi belanja">
     </section>
 
+    @include('components.katalog')
 @endsection

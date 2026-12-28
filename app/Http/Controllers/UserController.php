@@ -3,102 +3,80 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Illuminate\Contracts\View\View;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
-    // Menampilkan daftar pengguna
-    public function index(): View
+    public function index()
     {
-        $users = User::query()
-            ->select(['id', 'name', 'email', 'role', 'no_whatsapp', 'created_at'])
-            ->latest()
-            ->paginate(10);
+        $users = User::latest()->paginate(10);
 
         return view('admin.users.index', compact('users'));
     }
 
-    // Menampilkan form tambah pengguna
-    public function create(): View
+    public function create()
     {
         return view('admin.users.create');
     }
 
-    // Menyimpan pengguna baru
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'no_whatsapp' => ['nullable', 'string', 'max:20'],
-            'role' => ['required', 'in:mahasiswa,admin'],
-            'password' => ['required', 'string', 'min:8', 'confirmed'],
-        ]);
+        User::create($this->validasi($request));
 
-        User::create($validated);
-
-        return redirect()
-            ->route('admin.users.index')
+        return redirect()->route('admin.users.index')
             ->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
-    // Menampilkan form edit pengguna
-    public function edit(User $user): View
+    public function edit(User $user)
     {
         return view('admin.users.edit', compact('user'));
     }
 
-    // Memperbarui data pengguna
-    public function update(Request $request, User $user): RedirectResponse
+    public function update(Request $request, User $user)
     {
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'email',
-                'max:255',
-                Rule::unique('users', 'email')->ignore($user->id),
-            ],
-            'no_whatsapp' => ['nullable', 'string', 'max:20'],
-            'role' => ['required', 'in:mahasiswa,admin'],
-            'password' => ['nullable', 'string', 'min:8', 'confirmed'],
-        ]);
+        $data = $this->validasi($request, $user);
 
-        if (empty($validated['password'])) {
-            unset($validated['password']);
+        if ($user->id === Auth::id() && $data['role'] !== 'admin') {
+            return back()->with('error', 'Anda tidak dapat mengubah role akun sendiri.');
         }
 
-        $user->update($validated);
+        if (empty($data['password'])) {
+            unset($data['password']);
+        }
 
-        return redirect()
-            ->route('admin.users.index')
+        $user->update($data);
+
+        return redirect()->route('admin.users.index')
             ->with('success', 'Data pengguna berhasil diperbarui.');
     }
 
-    // Menghapus pengguna
-    public function destroy(User $user): RedirectResponse
+    public function destroy(User $user)
     {
-        // Mencegah admin menghapus akunnya sendiri
         if ($user->id === Auth::id()) {
             return back()->with('error', 'Anda tidak dapat menghapus akun sendiri.');
         }
 
-        // Mencegah penghapusan admin terakhir
-        if (
-            $user->role === 'admin' &&
-            User::where('role', 'admin')->count() <= 1
-        ) {
-            return back()->with('error', 'Admin terakhir tidak dapat dihapus.');
-        }
+        // Produk ikut terhapus oleh database, jadi fotonya dicatat dulu
+        $foto = $user->products()->pluck('foto')->filter()->all();
 
         $user->delete();
+        Storage::disk('public')->delete($foto);
 
-        return redirect()
-            ->route('admin.users.index')
+        return redirect()->route('admin.users.index')
             ->with('success', 'Pengguna berhasil dihapus.');
+    }
+
+    private function validasi(Request $request, ?User $user = null): array
+    {
+        return $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'email', 'max:255', Rule::unique('users')->ignore($user?->id)],
+            'no_whatsapp' => ['nullable', 'regex:/^\+?[0-9]{8,15}$/'],
+            'role' => 'required|in:mahasiswa,admin',
+            'password' => [$user ? 'nullable' : 'required', 'string', 'min:8', 'confirmed'],
+        ]);
     }
 }

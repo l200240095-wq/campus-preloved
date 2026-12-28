@@ -1,0 +1,18 @@
+.sempit { max-width: 700px; }
+.panel { background: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 8px 24px #423E3A14; }
+.panel input[type=file] { border: 2px dashed var(--taupe); padding: 35px; text-align: center; cursor: pointer; }
+.pratinjau { max-width: 220px; margin-top: 12px; border-radius: 12px; }
+.detail-3 { display: grid; grid-template-columns: 1.2fr 1.2fr .8fr; gap: 26px; align-items: start; margin-top: 16px; }
+.bingkai { background: #BAC3C5; padding: 24px; border-radius: 28px; overflow: hidden; }
+.bingkai img, .bingkai .no-photo { width: 100%; border-radius: 14px; transition: transform .4s; }
+.bingkai img:hover { transform: scale(1.06); }
+.panel hr { border: 0; border-top: 1px solid var(--garis); margin: 18px 0; }
+.penjual { background: var(--taupe); color: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+.avatar { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--gelap); margin-right: 10px; }
+aside .btn { width: 100%; text-align: center; }
+.kepala { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.tabel-saya { width: 100%; }
+.tabel-saya tr:hover td:first-child a { color: var(--oranye); }
+.aksi form { display: inline; }
+.aksi a, .aksi button { margin-right: 6px; }
+@media (max-width: 900px) { .detail-3 { grid-template-columns: 1fr; } }
