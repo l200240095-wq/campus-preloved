@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ProductController;
 
 // Halaman utama pengunjung
 Route::get('/', function () {
@@ -46,6 +47,31 @@ Route::middleware(['auth', 'role:mahasiswa'])
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'mahasiswa'])
             ->name('dashboard');
+
+        // Modul Produk
+Route::get('/produk', [ProductController::class, 'index'])
+    ->name('produk.index');
+
+Route::get('/produk/tambah', [ProductController::class, 'create'])
+    ->name('produk.create');
+
+Route::post('/produk', [ProductController::class, 'store'])
+    ->name('produk.store');
+
+Route::get('/produk-saya', [ProductController::class, 'myProducts'])
+    ->name('produk-saya');
+
+Route::get('/produk/{product}/edit', [ProductController::class, 'edit'])
+    ->name('produk.edit');
+
+Route::put('/produk/{product}', [ProductController::class, 'update'])
+    ->name('produk.update');
+
+Route::delete('/produk/{product}', [ProductController::class, 'destroy'])
+    ->name('produk.destroy');
+
+Route::get('/produk/{product}', [ProductController::class, 'show'])
+    ->name('produk.show');  
     });
 
 // Halaman admin
