@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -30,6 +31,9 @@
     <main class="admin-main">
         @yield('content')
     </main>
+
+    <footer class="footer">
+        <p>© 2026 Campus Preloved. Administrator Panel.</p>
+    </footer>
 </body>
 </html>
-```
