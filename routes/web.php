@@ -3,11 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 
 // Halaman utama pengunjung
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 // Preview layout
 Route::get('/test-layout', function () {
@@ -55,6 +56,11 @@ Route::middleware(['auth', 'role:admin'])
     ->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'admin'])
             ->name('dashboard');
+        
+        // Modul Kategori
+        Route::resource('kategori', CategoryController::class)
+            ->except(['show'])
+            ->parameters(['kategori' => 'category']);
     });
 
 // Logout
