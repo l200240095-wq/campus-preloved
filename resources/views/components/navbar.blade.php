@@ -10,9 +10,19 @@
 
         <!-- Menu Navigasi -->
         <div class="nav-links">
-            <a href="{{ url('/') }}">Beranda</a>
-            <a href="{{ url('/produk') }}">Produk</a>
-            <a href="{{ url('/kategori') }}">Kategori</a>
+            <a href="{{ route('home') }}">Beranda</a>
+
+            @auth
+                @if (auth()->user()->role === 'mahasiswa')
+                    <a href="{{ route('mahasiswa.produk.index') }}">Produk</a>
+                    <a href="{{ route('mahasiswa.dashboard') }}">Dashboard</a>
+                @elseif (auth()->user()->role === 'admin')
+                    <a href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                    <a href="{{ route('admin.kategori.index') }}">Kategori</a>
+                @endif
+            @else
+                <a href="{{ route('login') }}">Produk</a>
+            @endauth
         </div>
 
         <!-- Menu Akun -->
@@ -21,8 +31,15 @@
                 <span class="user-name">
                     Halo, {{ auth()->user()->name }}
                 </span>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="btn-login">
+                        Logout
+                    </button>
+                </form>
             @else
-                <a href="{{ url('/login') }}" class="btn-login">
+                <a href="{{ route('login') }}" class="btn-login">
                     Masuk
                 </a>
             @endauth

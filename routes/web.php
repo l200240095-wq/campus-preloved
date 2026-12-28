@@ -1,4 +1,3 @@
-```php
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -12,6 +11,18 @@ use Illuminate\Support\Facades\Route;
 // Halaman utama pengunjung
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
+Route::get('/produk', function () {
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    if (auth()->user()->role === 'mahasiswa') {
+        return redirect()->route('mahasiswa.produk.index');
+    }
+
+    return redirect()->route('admin.dashboard');
+});
 
 // Preview layout
 Route::get('/test-layout', function () {
@@ -112,4 +123,3 @@ Route::middleware(['auth', 'role:admin'])
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
-```
