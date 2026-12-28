@@ -7,38 +7,33 @@
 
     <title>@yield('title', 'Admin - Campus Preloved')</title>
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 
-@stack('styles')
+    @stack('styles')
 </head>
 <body>
+    <header class="admin-header">
+        <a href="{{ route('admin.dashboard') }}" class="admin-logo">
+            Campus Preloved
+        </a>
 
-    <header class="navbar" style="background-color: #214662;">
-        <div class="container navbar-container">
-            <a href="{{ url('/admin/dashboard') }}" class="logo" style="color: #FFFFFF;">
-                <span class="logo-icon" style="background-color: #B4C4D0; color: #214662;">CP</span>
-                <span>Campus Preloved Admin</span>
-            </a>
+        <nav class="admin-nav">
+            <a href="{{ route('admin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('admin.users.index') }}">Pengguna</a>
+        </nav>
 
-            <nav class="nav-links">
-                <a href="{{ url('/admin/dashboard') }}" style="color: #FFFFFF;">Dashboard</a>
-                <a href="{{ url('/admin/pengguna') }}" style="color: #FFFFFF;">Pengguna</a>
-                <a href="{{ url('/admin/produk') }}" style="color: #FFFFFF;">Produk</a>
-                <a href="{{ url('/admin/kategori') }}" style="color: #FFFFFF;">Kategori</a>
-            </nav>
-        </div>
+        <form action="{{ route('logout') }}" method="POST">
+            @csrf
+            <button type="submit" class="logout-button">Logout</button>
+        </form>
     </header>
 
-    <main>
+    <main class="admin-main">
         @yield('content')
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; 2026 Campus Preloved. Administrator Panel.</p>
-        </div>
+        <p>© 2026 Campus Preloved. Administrator Panel.</p>
     </footer>
-
 </body>
 </html>
