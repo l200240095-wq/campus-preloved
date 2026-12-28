@@ -3,12 +3,13 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman utama pengunjung
-Route::get('/', function () {
-    return view('welcome');
-})->name('home');
+Route::get('/', [HomeController::class, 'index'])
+    ->name('home');
 
 // Preview layout
 Route::get('/test-layout', function () {
@@ -77,6 +78,11 @@ Route::middleware(['auth', 'role:admin'])
 
         Route::delete('/users/{user}', [UserController::class, 'destroy'])
             ->name('users.destroy');
+
+        // Modul Kategori
+        Route::resource('kategori', CategoryController::class)
+            ->except(['show'])
+            ->parameters(['kategori' => 'category']);
     });
 
 // Logout
