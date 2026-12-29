@@ -17,7 +17,7 @@
             <input type="password" id="password" name="password" required>
             <button type="submit" class="btn">MASUK</button>
         </form>
-        <p><a href="{{ route('login') }}">← Login mahasiswa</a></p>
+        <p><a href="{{ route('login') }}">Login mahasiswa</a></p>
     </div>
 </div>
 @endsection

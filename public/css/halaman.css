@@ -16,3 +16,4 @@ aside .btn { width: 100%; text-align: center; }
 .aksi form { display: inline; }
 .aksi a, .aksi button { margin-right: 6px; }
 @media (max-width: 900px) { .detail-3 { grid-template-columns: 1fr; } }
+.bingkai { background: #DFEBF6; }

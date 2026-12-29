@@ -1,14 +1,13 @@
 <footer class="footer" id="tentang">
     <div class="container footer-grid">
         <div>
-            <img src="{{ asset('images/logo-putih.png') }}" alt="Campus Preloved" width="210">
-            <p>Jual beli barang preloved antar mahasiswa. Hubungi penjual langsung lewat WhatsApp.</p>
+            <h2>Barang lama, cerita baru.</h2>
+            <p>Lemari lega, dompet aman, bumi senang. Preloved dari anak kampus, buat anak kampus.</p>
         </div>
         <div>
-            <h3>Navigasi</h3>
+            <h3>Jelajahi</h3>
             <a href="{{ route('home') }}">Beranda</a>
             <a href="{{ route('home') }}#katalog">Produk</a>
-            <a href="#tentang">Tentang</a>
         </div>
         <div>
             <h3>Kategori</h3>

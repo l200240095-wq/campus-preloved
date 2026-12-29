@@ -24,7 +24,7 @@
             <button type="submit" class="btn">Masuk</button>
         </form>
         <p>Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a></p>
-        <p><a href="{{ route('home') }}">← Beranda</a></p>
+        <p><a href="{{ route('home') }}">Beranda</a></p>
         <p style="text-align:right"><small><a href="{{ route('admin.login') }}">Login admin</a></small></p>
     </div>
 </div>

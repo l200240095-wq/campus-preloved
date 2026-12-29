@@ -49,3 +49,43 @@ button:hover, .btn:hover, .add-button:hover, .edit-button:hover { filter: bright
     .sidebar img { width: 150px; margin: 0; }
     .admin-main { padding: 18px; }
 }
+:root { --gelap: #17161C; --krem: #F7F6F2; --taupe: #5B4CF0; --garis: #E6E4EE; }
+body { background: var(--krem); }
+.sidebar { background: #fff; border-right: 1px solid var(--garis); }
+.sidebar a.aktif { background: var(--taupe); color: #fff; }
+.admin-main > h1, .page-heading h1, .pager, .pager a { color: var(--gelap); }
+.menu-card, .form-container, .table-container { background: #fff; border: 1px solid var(--garis); }
+/* ===== Palet Frosted ===== */
+:root { --gelap: #29353C; --taupe: #44576D; --krem: #F7F8F9; --garis: #E6E6E6; }
+
+.sidebar a:hover, .admin-table tbody tr:hover { background: #DFEBF6; }
+.sidebar a.aktif, .sidebar a.aktif:hover { background: var(--taupe); color: #fff; }
+.menu-card:hover strong,
+.admin-table tbody tr:hover td:first-child,
+.admin-table tbody tr:hover td:first-child a { color: var(--taupe); }
+/* ===== Admin gelap ===== */
+:root { --gelap: #E6E6E6; --krem: #29353C; --taupe: #44576D; --garis: #3C4C57; }
+
+body { background: #151C21; color: #E6E6E6; }
+.sidebar { background: #1D262C; border-color: var(--garis); }
+.sidebar a, .sidebar button { color: #DFEBF6; }
+.sidebar a:hover { background: #29353C; }
+.sidebar a.aktif, .sidebar a.aktif:hover { background: #44576D; color: #fff; }
+
+.admin-main > h1, .page-heading h1, .pager, .pager a, h2 { color: #fff; }
+.menu-card, .form-container, .table-container, .admin-main > .container {
+    background: #222D34; border: 1px solid var(--garis); color: #E6E6E6; }
+.menu-card:hover strong { color: #AAC7D8; }
+
+input, select, textarea, .alat input {
+    background: #151C21; color: #fff; border: 1px solid var(--garis); }
+input::placeholder { color: #768A96; }
+
+.admin-table th { background: #29353C; color: #DFEBF6; }
+.admin-table td a { color: #AAC7D8; }
+.admin-table tbody tr:hover { background: #2C3A43; }
+.admin-table tbody tr:hover td:first-child,
+.admin-table tbody tr:hover td:first-child a { color: #AAC7D8; }
+
+.delete-button { background: #A83232; }
+.cancel-button { background: #768A96; }

@@ -12,3 +12,27 @@
 .auth-error { color: #B42318; font-size: 13px; }
 .auth.tunggal { grid-template-columns: 1fr; }
 @media (max-width: 750px) { .auth { grid-template-columns: 1fr; } .auth-intro img { width: 50%; } }
+/* Latar menyatu dengan gambar */
+.auth-intro { background: #1E2A36; padding: 32px; }
+.auth-intro img { width: 100%; max-width: 720px; height: auto; }
+
+@media (max-width: 750px) {
+    .auth-intro { padding: 16px; }
+    .auth-intro img { width: 100%; max-width: 420px; }
+}
+/* Gradasi halaman login dan daftar */
+.auth:not(.tunggal) {
+    background: linear-gradient(90deg, #1E2A36 0%, #1E2A36 36%, #44576D 52%, #AAC7D8 74%, #DFEBF6 100%);
+}
+.auth:not(.tunggal) .auth-intro { background: transparent; }
+.auth:not(.tunggal) .auth-form {
+    background: #fff; padding: 32px; border-radius: 24px;
+    box-shadow: 0 20px 50px #1E2A3640;
+}
+
+@media (max-width: 750px) {
+    .auth:not(.tunggal) {
+        background: linear-gradient(180deg, #1E2A36 0, #1E2A36 320px, #44576D 440px, #AAC7D8 640px, #DFEBF6 100%);
+    }
+    .auth:not(.tunggal) .auth-form { width: 92%; padding: 22px; margin: 16px auto; }
+}

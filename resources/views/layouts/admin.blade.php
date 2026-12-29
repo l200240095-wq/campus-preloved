@@ -9,14 +9,14 @@
 </head>
 <body>
     <aside class="sidebar">
-        <img src="{{ asset('images/logo.png') }}" alt="Campus Preloved">
+        <img src="{{ asset('images/logo-putih.png') }}" alt="Campus Preloved">
         <a href="{{ route('admin.dashboard') }}" @class(['aktif' => request()->routeIs('admin.dashboard')])>🏠 Dashboard</a>
         <a href="{{ route('admin.users.index') }}" @class(['aktif' => request()->routeIs('admin.users.*')])>👥 Kelola Pengguna</a>
         <a href="{{ route('admin.produk.index') }}" @class(['aktif' => request()->routeIs('admin.produk.*')])>📦 Kelola Produk</a>
         <a href="{{ route('admin.kategori.index') }}" @class(['aktif' => request()->routeIs('admin.kategori.*')])>🗂️ Kelola Kategori</a>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button type="submit">↪ Logout</button>
+            <button type="submit">Logout</button>
         </form>
     </aside>
 
